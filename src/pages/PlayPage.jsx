@@ -4,9 +4,9 @@ import DiagnosisPlayer from "../components/DiagnosisPlayer";
 
 function PlayPage() {
   // ★2 URLから id を取り出す
-
+  const { id } = useParams();
   // ★3 diagnoses の中から、id が一致する診断を探す（今は1件目を表示している）
-  const diagnosis = diagnoses[0];
+  const diagnosis = diagnoses.find((d) => d.id === id);
 
   // 一致する診断がないとき（先生側のコード）
   if (!diagnosis) {
